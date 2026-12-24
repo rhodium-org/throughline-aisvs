@@ -9,6 +9,23 @@ This repository holds no application code. It is a directory of small YAML items
 permanent UIDs, validated by `tl check`. Consumers import it under a namespace and
 reference its clauses as `aisvs:SR-0014`.
 
+## Before you rely on this
+
+**This source is deliberately not ratified.** It is a transcription of a published
+standard, not expert advice. Nobody here has judged whether a clause is right for your work.
+
+You can borrow it as it stands while you explore. Before you rely on it in production,
+make your own copy, have someone qualified check and ratify the items you use, and point
+your project at a tag of that copy. `tl check --deep-strict` (throughline 6.4.0 or later)
+names the items that still need ratifying.
+[Adopting a published source](https://github.com/rhodium-org/throughline/blob/main/ADOPTING_SOURCES.md)
+gives the steps.
+
+- **Checking a requirement:** find its number (`attrs.source_ref`, such as `1.1.1`) in
+  [OWASP AISVS 1.0](https://github.com/OWASP/AISVS).
+- **Sharing your copy:** the requirement text is under CC BY-SA 4.0. If you share a
+  changed version, it must be under the same licence. See [NOTICE](NOTICE).
+
 ## Status
 
 A grounded graph of
@@ -89,7 +106,8 @@ the same editions-as-tags model as `throughline-asvs` and `throughline-wcag`.
 In a consuming project's `throughline.toml`:
 
 ```toml
-[sources.aisvs]
+[[sources]]
+namespace = "aisvs"
 url = "https://github.com/rhodium-org/throughline-aisvs"
 ref = "v1.0.0"
 ```
